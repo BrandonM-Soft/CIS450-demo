@@ -11,7 +11,7 @@ The plan for this project is to develop an application that uses *OpenCV* in col
 - No changes are made if the user appears to have a neutral expression, which is determined if the facial recognition values are all below a pre-defined threshold.
 
 ### Restrictions
-Due to the limited resource constraints of the project, the program does not perform any real-time continuous proccessing from the video feed of the user's webcam. The user is instructed to snap an image, which will be sent once to the server, and will return the resulting image after processing. The application will only accept one request at a time, and will deny any incoming requests until the application finishes processing and returns an altered image file back to the client. The application will also not support a queue-based system. The Web-UI will inform users when the server is ready to recieve requests, and when it is busy.
+Due to the limited resource constraints of the project (with the server only providing 512MB of RAM), the program does not perform any real-time continuous proccessing from the video feed of the user's webcam. The user is instructed to snap an image, which will be sent once to the server, and will return the resulting image after processing. The application will only accept one request at a time, and will deny any incoming requests until the application finishes processing and returns an altered image file back to the client. The application will also not support a queue-based system. The Web-UI will inform users when the server is ready to recieve requests, and when it is busy.
 
 ### Licencing
 - [Python](https://www.python.org/): Python Software Foundation License Version 2, Copyright © 2001 Python Software Foundation; All Rights Reserved
@@ -19,7 +19,6 @@ Due to the limited resource constraints of the project, the program does not per
 - [Deepface](https://github.com/serengil/deepface): MIT License, Copyright © 2019, Sefik Ilkin Serengil
 
 ## Design
-
 
 ### Frontend
 The Web-UI will be designed to look vibrant and attractive, with graphical elements and design harkening back to the design language often used in late 2000's and early 2010's software (Referred to as 'Frutiger Aero' by the community), such as the UIX of Windows Vista & Windows 7. <br>
@@ -31,11 +30,8 @@ At the center of the page, it will contain the following from top to bottom:
 - A frame containing the resulting photo. Initially, this frame will be blank upon visiting the Web-UI until the client recieves an image from the server after processing the user's request. 
 
 ### Backend
-Early implementations of the project idea will building off of an open-source project named *Facial-Emotion-Recognition-using-OpenCV-and-Deepface* by manish-9245 on GitHub. Credit will be given to the user for providing the project as a starting point. From there, its just about adapting the Python program to display all graphical elements on an HTML page instead of in a graphical window, as well as analyzing a still photo recieved by a client user instead of a live camera feed.
-
-### AI Usage
-Usage of AI coding agents will be used sparingly throughout the course of develeopment. For the most part, LLMs will be used for debugging. There will also be times in which AI is used to create ideas for software solutions.
-The goal is to have most, if not all, lines of code to be human-made. At no point will LLMs be delegated to automating development. LLMs will also be prohibitted from making any commits to the repository. If LLMs perform any modification to the code of the repository, it will be noted in both the commits and a development log file.
+Early implementations of the project idea will building off of an open-source project named *Facial-Emotion-Recognition-using-OpenCV-and-Deepface* by manish-9245 on GitHub. Credit will be given to the user for providing the project as a starting point. From there, its just about adapting the Python program to display all graphical elements on an HTML page instead of in a graphical window, as well as analyzing a still photo recieved by a client user instead of a live camera feed. 
 
 ### Resources
-[Facial-Emotion-Recognition-using-OpenCV-and-Deepface](https://github.com/manish-9245/Facial-Emotion-Recognition-using-OpenCV-and-Deepface): The base for the project's backend, which will be modified to support displaying graphical elements on an HTML site. Credit to [manish-9245](https://github.com/manish-9245) for developing the codebase.
+- [Facial-Emotion-Recognition-using-OpenCV-and-Deepface](https://github.com/manish-9245/Facial-Emotion-Recognition-using-OpenCV-and-Deepface): The base for the project's backend, which will be modified to support displaying graphical elements on an HTML site. Credit to [manish-9245](https://github.com/manish-9245) for developing the codebase.
+- Background Image 
