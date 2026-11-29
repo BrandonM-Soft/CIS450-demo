@@ -8,8 +8,9 @@ Created in `finalproject/app/`:
 - `requirements.txt`: Python dependencies (`flask`, `opencv-python-headless`, `numpy`).
 - `Dockerfile`: Container build instructions based on `template/Dockerfile` (`python:3.11-slim`) that install Python dependencies and download the YuNet and MobileFaceNet FER ONNX models into `/app/models/`.
 - `THIRD_PARTY_NOTICES.md`: License and attribution notices for Flask, OpenCV, NumPy, YuNet (MIT), and OpenCV Zoo Facial Expression Recognition (Apache-2.0).
-- `templates/index.html`: Web-UI layout ordered top to bottom as specified in `SPEC.md`, plus result details and error feedback.
-- `static/style.css`: Clean styling for the layout, green/red status indicator, video/image frames, and capture button.
+- `templates/index.html`: Web-UI layout ordered top to bottom as specified in `SPEC.md` and `README.md`, including the top Aero title banner, result details, error feedback, and an OpenCV footer badge.
+- `static/style.css`: Frutiger Aero theme (Windows Vista / Windows 7 inspired glass panel, pure-CSS sky/aura background gradient, glossy green/red status indicator, and the provided Blue Gloss ColorZilla gradient on the top banner and capture button).
+- `static/OpenCV_logo_black.svg`: Copied from `assets/images/OpenCV_logo_black.svg` for display in the footer badge.
 - `static/script.js`: Browser webcam capture (`getUserMedia` + offscreen `<canvas>`), `/status` polling, `/analyze` submission, and result/error rendering.
 
 Modified in `finalproject/`:
@@ -34,8 +35,9 @@ Modified in `finalproject/`:
      - `sad` -> Blue (`hue=110, saturation=190`)
      - `surprised` -> Orange (`hue=14, saturation=200`)
      - No face detected: returns the image unchanged with an explanatory message.
-3. **Web-UI and Concurrency Control (`app.py`, `templates/`, `static/`)**:
-   - Displays the project title, a green/red status indicator polling `/status`, the live webcam feed, a large capture button, and a result photo frame that starts blank until an image returns from the server.
+3. **Web-UI, Aero Theme, and Concurrency Control (`app.py`, `templates/`, `static/`)**:
+   - Styled with a Frutiger Aero theme (`README.md`) featuring a full-width top header banner and glossy capture button using the provided `#1e5799 -> #2989d8 -> #207cca -> #7db9e8` linear gradient, a translucent frosted-glass panel (`backdrop-filter: blur(...)`), glossy green/red status indicator, beveled frames, and a pure-CSS radial/linear gradient backdrop (since no background image file exists in `assets/`).
+   - Displays the project title, a green/red status indicator polling `/status`, the live webcam feed, a large capture button, a result photo frame that starts blank until an image returns from the server, and an OpenCV badge using `static/OpenCV_logo_black.svg` from `assets/`.
    - Enforces one active analysis job at a time via `threading.Lock().acquire(blocking=False)` and rejects concurrent requests with HTTP `503`.
 
 ## Manual Testing Instructions
@@ -55,7 +57,7 @@ Modified in `finalproject/`:
 ## Checks Run, Assumptions, and Known Limitations
 
 - **Checks actually run**: `python3 -m py_compile` succeeded on `app.py` and `emotion_processor.py`.
-- **Checks NOT run**: Container image build (`docker build` / `podman build`), runtime memory verification under `512m`, model inference accuracy checks, and live browser webcam UI tests were **not executed** because container testing was skipped per user instruction.
+- **Checks NOT run**: Container image build (`docker build` / `podman build`), runtime memory verification under `512m`, model inference accuracy checks, and live browser webcam/Aero UI visual checks were **not executed** because container testing was skipped per user instruction.
 - **Deviation from `SPEC.md`**: Uses OpenCV DNN + OpenCV Zoo ONNX models instead of `Deepface` in order to stay under the 512 MB RAM limit.
 - **Browser HTTPS requirement**: `navigator.mediaDevices.getUserMedia` works on `http://localhost`, but remote cloud deployments require HTTPS for browser webcam access.
 - **Single-process deployment**: The app uses an in-memory `threading.Lock()` in a single Flask process (`threaded=True`), so running multiple worker processes would not share the global busy lock.

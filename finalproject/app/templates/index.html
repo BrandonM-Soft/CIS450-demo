@@ -7,50 +7,63 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <main class="container">
-        <!-- 1. Project Title -->
-        <header class="page-header">
+    <!-- 1. Project Title Banner spanning across the top -->
+    <header class="aero-header">
+        <div class="aero-header-inner">
             <h1>Emotion Recognition Web Application</h1>
-        </header>
+        </div>
+    </header>
 
-        <!-- 2. Service Status Indicator (Green = Ready, Red = Busy) -->
-        <section class="status-section" aria-live="polite">
-            <div id="status-indicator" class="status-indicator status-ready">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="status-text">Ready — service is ready to receive input</span>
-            </div>
-        </section>
+    <main class="page-wrapper">
+        <div class="aero-window">
+            <!-- 2. Service Status Indicator (Green = Ready, Red = Busy) -->
+            <section class="status-section" aria-live="polite">
+                <div id="status-indicator" class="status-indicator status-ready">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="status-text">Ready — service is ready to receive input</span>
+                </div>
+            </section>
 
-        <!-- 3. Live Webcam Camera Feed -->
-        <section class="media-section">
-            <div class="frame-box camera-frame">
-                <video id="webcam" autoplay playsinline muted></video>
-            </div>
-            <p id="camera-message" class="feedback-message" role="status"></p>
-        </section>
+            <!-- 3. Live Webcam Camera Feed -->
+            <section class="media-section">
+                <div class="frame-box camera-frame">
+                    <video id="webcam" autoplay playsinline muted></video>
+                </div>
+                <p id="camera-message" class="feedback-message" role="status"></p>
+            </section>
 
-        <!-- 4. Large Capture and Submit Button -->
-        <section class="action-section">
-            <button id="capture-btn" type="button" class="capture-button" disabled>
-                Capture &amp; Analyze Emotion
-            </button>
-        </section>
+            <!-- 4. Large Capture and Submit Button -->
+            <section class="action-section">
+                <button id="capture-btn" type="button" class="capture-button" disabled>
+                    Capture &amp; Analyze Emotion
+                </button>
+            </section>
 
-        <!-- 5. Resulting Photo Frame (blank until an analyzed photo is returned) -->
-        <section class="result-section">
-            <div id="result-frame" class="frame-box result-frame">
-                <img id="result-image" alt="Analyzed emotion result" hidden>
-            </div>
+            <!-- 5. Resulting Photo Frame (blank until an analyzed photo is returned) -->
+            <section class="result-section">
+                <div id="result-frame" class="frame-box result-frame">
+                    <img id="result-image" alt="Analyzed emotion result" hidden>
+                </div>
 
-            <div id="result-details" class="result-details" hidden>
-                <p><strong>Detected Emotion:</strong> <span id="emotion-label"></span></p>
-                <p><strong>Confidence:</strong> <span id="emotion-confidence"></span></p>
-                <p><strong>Applied Effect:</strong> <span id="emotion-effect"></span></p>
-                <p id="result-message" class="result-message"></p>
-            </div>
+                <div id="result-details" class="result-details" hidden>
+                    <p><strong>Detected Emotion:</strong> <span id="emotion-label"></span></p>
+                    <p><strong>Confidence:</strong> <span id="emotion-confidence"></span></p>
+                    <p><strong>Applied Effect:</strong> <span id="emotion-effect"></span></p>
+                    <p id="result-message" class="result-message"></p>
+                </div>
 
-            <p id="error-message" class="feedback-message error-text" role="alert" hidden></p>
-        </section>
+                <p id="error-message" class="feedback-message error-text" role="alert" hidden></p>
+            </section>
+
+            <footer class="aero-footer">
+                <img
+                    src="{{ url_for('static', filename='OpenCV_logo_black.svg') }}"
+                    alt="OpenCV Logo"
+                    class="opencv-logo"
+                >
+                <span>Powered by OpenCV</span>
+            </footer>
+        </div>
     </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
