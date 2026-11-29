@@ -29,11 +29,22 @@ EMOTION_LABELS = (
     "surprised",
 )
 
-# Minimum confidence required to apply an emotion filter instead of treating the expression as neutral.
+# Minimum confidence required to apply a non-neutral emotion color instead of neutral grey.
 EMOTION_THRESHOLD = 0.45
 
 # Cap large image dimensions to keep peak memory comfortably under 512 MB.
 MAX_IMAGE_DIMENSION = 960
+
+# Emotion-to-color mapping: (display color name, OpenCV HSV hue [0..179] or None for grey, saturation).
+EMOTION_COLOR_MAP: dict[str, tuple[str, int | None, int]] = {
+    "angry": ("red", 0, 190),
+    "disgust": ("green", 60, 185),
+    "fearful": ("purple", 140, 185),
+    "happy": ("yellow", 28, 190),
+    "neutral": ("grey", None, 0),
+    "sad": ("blue", 110, 190),
+    "surprised": ("orange", 14, 200),
+}
 
 # Canonical 112x112 5-point landmark coordinates (right eye, left eye, nose, right mouth, left mouth).
 ALIGNMENT_REFERENCE_POINTS = np.array(
@@ -110,22 +121,20 @@ def _align_face(image: np.ndarray, face_row: np.ndarray) -> np.ndarray:
     return cv2.resize(crop, (112, 112), interpolation=cv2.INTER_LINEAR)
 
 
-def _adjust_saturation_brightness(
+def _colorize_image(
     image: np.ndarray,
-    saturation_scale: float,
-    value_scale: float = 1.0,
+    hue: int | None,
+    saturation: int,
 ) -> np.ndarray:
-    """Scale HSV saturation and value channels cleanly to alter color vividness."""
-    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV).astype(np.float32)
-    hsv[:, :, 1] = np.clip(hsv[:, :, 1] * saturation_scale, 0, 255)
-    hsv[:, :, 2] = np.clip(hsv[:, :, 2] * value_scale, 0, 255)
-    return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    """Colorize an image using its luminance/value structure and a target OpenCV hue."""
+    if hue is None or saturation == 0:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        return cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
 
-
-def _adjust_contrast(image: np.ndarray, contrast_alpha: float) -> np.ndarray:
-    """Scale contrast symmetrically around mid-gray (128) without blowing out brightness."""
-    centered = (image.astype(np.float32) - 128.0) * contrast_alpha + 128.0
-    return np.clip(centered, 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+    hsv[:, :, 0] = hue
+    hsv[:, :, 1] = saturation
+    return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
 
 
 def apply_emotion_effect(
@@ -133,7 +142,7 @@ def apply_emotion_effect(
     scores: dict[str, float],
     threshold: float = EMOTION_THRESHOLD,
 ) -> tuple[np.ndarray, str, float, str, str]:
-    """Select and apply the specification's image effect based on emotion probabilities."""
+    """Colorize the image based on the recognized facial expression."""
     dominant_emotion = max(scores, key=scores.get)
     dominant_confidence = float(scores[dominant_emotion])
 
@@ -146,60 +155,27 @@ def apply_emotion_effect(
         reason = (
             "neutral expression detected"
             if dominant_emotion == "neutral"
-            else f"all emotion scores below {threshold:.0%} threshold"
+            else f"all non-neutral emotion scores below {threshold:.0%} threshold"
         )
+        color_name, hue, saturation = EMOTION_COLOR_MAP["neutral"]
+        altered = _colorize_image(image, hue, saturation)
+        neutral_confidence = float(scores["neutral"])
         return (
-            image,
+            altered,
             "neutral",
-            dominant_confidence,
-            "none",
-            f"No changes applied ({reason}).",
+            neutral_confidence,
+            color_name,
+            f"Colorized image {color_name} ({reason}).",
         )
 
-    if dominant_emotion == "happy":
-        altered = _adjust_saturation_brightness(
-            image,
-            saturation_scale=1.5,
-            value_scale=1.06,
-        )
-        return (
-            altered,
-            "happy",
-            dominant_confidence,
-            "vivid colors",
-            f"Detected 'happy' ({dominant_confidence:.0%}): increased color vividness.",
-        )
-
-    if dominant_emotion == "sad":
-        altered = _adjust_saturation_brightness(
-            image,
-            saturation_scale=0.35,
-            value_scale=0.95,
-        )
-        return (
-            altered,
-            "sad",
-            dominant_confidence,
-            "lower saturation",
-            f"Detected 'sad' ({dominant_confidence:.0%}): lowered image saturation.",
-        )
-
-    if dominant_emotion == "angry":
-        altered = _adjust_contrast(image, contrast_alpha=1.45)
-        return (
-            altered,
-            "angry",
-            dominant_confidence,
-            "higher contrast",
-            f"Detected 'angry' ({dominant_confidence:.0%}): increased image contrast.",
-        )
-
+    color_name, hue, saturation = EMOTION_COLOR_MAP[dominant_emotion]
+    altered = _colorize_image(image, hue, saturation)
     return (
-        image,
+        altered,
         dominant_emotion,
         dominant_confidence,
-        "none",
-        f"Detected '{dominant_emotion}' ({dominant_confidence:.0%}): no image adjustment defined for this expression.",
+        color_name,
+        f"Detected '{dominant_emotion}' ({dominant_confidence:.0%}): colorized image {color_name}.",
     )
 
 

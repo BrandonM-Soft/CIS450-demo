@@ -25,11 +25,15 @@ Modified in `finalproject/`:
 2. **Emotion Analysis and Image Alterations (`emotion_processor.py`)**:
    - Detects faces with YuNet and aligns the largest detected face to `112x112` using 5 facial landmarks (`cv2.estimateAffinePartial2D` + `cv2.warpAffine`).
    - Classifies 7 expressions (`angry`, `disgust`, `fearful`, `happy`, `neutral`, `sad`, `surprised`).
-   - Applies `EMOTION_THRESHOLD = 0.45`:
-     - `happy` (>= 45%): increases HSV saturation and slightly boosts brightness for more vivid colors.
-     - `sad` (>= 45%): lowers HSV saturation.
-     - `angry` (>= 45%): increases image contrast symmetrically around mid-gray.
-     - `neutral`, all non-neutral scores `< 45%`, other expressions (`surprised`, `fearful`, `disgust`), or no face detected: returns the image unchanged with an explanatory message.
+   - Applies `EMOTION_THRESHOLD = 0.45` and colorizes the image based on the recognized expression via `EMOTION_COLOR_MAP` and `_colorize_image`:
+     - `angry` -> Red (`hue=0, saturation=190`)
+     - `disgust` -> Green (`hue=60, saturation=185`)
+     - `fearful` -> Purple (`hue=140, saturation=185`)
+     - `happy` -> Yellow (`hue=28, saturation=190`)
+     - `neutral` (or all non-neutral scores `< 45%`) -> Grey (grayscale)
+     - `sad` -> Blue (`hue=110, saturation=190`)
+     - `surprised` -> Orange (`hue=14, saturation=200`)
+     - No face detected: returns the image unchanged with an explanatory message.
 3. **Web-UI and Concurrency Control (`app.py`, `templates/`, `static/`)**:
    - Displays the project title, a green/red status indicator polling `/status`, the live webcam feed, a large capture button, and a result photo frame that starts blank until an image returns from the server.
    - Enforces one active analysis job at a time via `threading.Lock().acquire(blocking=False)` and rejects concurrent requests with HTTP `503`.
@@ -45,7 +49,7 @@ Modified in `finalproject/`:
    docker run --rm --memory=512m --memory-swap=512m -p 8080:80 emotion-app
    ```
 3. Open `http://localhost:8080` in a modern desktop browser and grant webcam permission.
-4. Verify the status indicator is green (`Ready`), click **Capture & Analyze Emotion**, confirm the indicator turns red (`Busy`) while processing, and verify the returned image and emotion label match your expression (smile -> vivid colors, frown/sad -> desaturated, angry -> higher contrast, neutral/no face -> unchanged).
+4. Verify the status indicator is green (`Ready`), click **Capture & Analyze Emotion**, confirm the indicator turns red (`Busy`) while processing, and verify the returned image is colorized for the detected emotion (angry -> red, disgust -> green, fearful -> purple, happy -> yellow, neutral -> grey, sad -> blue, surprised -> orange; no face -> unchanged).
 5. To verify single-job rejection, open two browser tabs or send concurrent `POST /analyze` requests and verify the second request returns HTTP `503` while the status indicator shows red.
 
 ## Checks Run, Assumptions, and Known Limitations
