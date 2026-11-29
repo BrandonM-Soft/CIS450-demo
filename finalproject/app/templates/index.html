@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Recognition Web Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <!-- 1. Project Title -->
+        <header class="page-header">
+            <h1>Emotion Recognition Web Application</h1>
+        </header>
+
+        <!-- 2. Service Status Indicator (Green = Ready, Red = Busy) -->
+        <section class="status-section" aria-live="polite">
+            <div id="status-indicator" class="status-indicator status-ready">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="status-text">Ready — service is ready to receive input</span>
+            </div>
+        </section>
+
+        <!-- 3. Live Webcam Camera Feed -->
+        <section class="media-section">
+            <div class="frame-box camera-frame">
+                <video id="webcam" autoplay playsinline muted></video>
+            </div>
+            <p id="camera-message" class="feedback-message" role="status"></p>
+        </section>
+
+        <!-- 4. Large Capture and Submit Button -->
+        <section class="action-section">
+            <button id="capture-btn" type="button" class="capture-button" disabled>
+                Capture &amp; Analyze Emotion
+            </button>
+        </section>
+
+        <!-- 5. Resulting Photo Frame (blank until an analyzed photo is returned) -->
+        <section class="result-section">
+            <div id="result-frame" class="frame-box result-frame">
+                <img id="result-image" alt="Analyzed emotion result" hidden>
+            </div>
+
+            <div id="result-details" class="result-details" hidden>
+                <p><strong>Detected Emotion:</strong> <span id="emotion-label"></span></p>
+                <p><strong>Confidence:</strong> <span id="emotion-confidence"></span></p>
+                <p><strong>Applied Effect:</strong> <span id="emotion-effect"></span></p>
+                <p id="result-message" class="result-message"></p>
+            </div>
+
+            <p id="error-message" class="feedback-message error-text" role="alert" hidden></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
