@@ -35,3 +35,14 @@ Early implementations of the project idea will building off of an open-source pr
 ### Resources
 - [Facial-Emotion-Recognition-using-OpenCV-and-Deepface](https://github.com/manish-9245/Facial-Emotion-Recognition-using-OpenCV-and-Deepface): The base for the project's backend, which will be modified to support displaying graphical elements on an HTML site. Credit to [manish-9245](https://github.com/manish-9245) for developing the codebase.
 - Background Image 
+
+## Testing
+
+### Known Issues
+While the application is mostly successful, there are known issues with the application.
+Some issues that can be fixed:
+- Tweak the confidence thresholds for the Emotion Recognition models to recognize facial expressions more consistently and reliably
+
+While this can be improved with more and more testing, it wouldn't be possible to hit a 100% success rate for the following reasons:
+- The Variability of Human Expressions: Many expressions can convey differring emotions. Many of them are subtle, and 
+- The Emotion Recognition Model used in this project 

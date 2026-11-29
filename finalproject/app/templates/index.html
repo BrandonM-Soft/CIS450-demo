@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emotion Recognition Web Application</title>
+    <title>Emotion Detector</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <!-- 1. Project Title Banner spanning across the top -->
     <header class="aero-header">
         <div class="aero-header-inner">
-            <h1>Emotion Recognition Web Application</h1>
+            <h1>Emotion Detector</h1>
         </div>
     </header>
 
@@ -20,7 +20,7 @@
             <section class="status-section" aria-live="polite">
                 <div id="status-indicator" class="status-indicator status-ready">
                     <span class="status-dot" aria-hidden="true"></span>
-                    <span id="status-text">Ready — service is ready to receive input</span>
+                    <span id="status-text">Ready! Waiting for an Image...</span>
                 </div>
             </section>
 
@@ -61,7 +61,7 @@
                     alt="OpenCV Logo"
                     class="opencv-logo"
                 >
-                <span>Powered by OpenCV</span>
+                <span>Powered by <a href="https://opencv.org/" target="_blank">OpenCV</a></span>
             </footer>
         </div>
     </main>

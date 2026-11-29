@@ -30,9 +30,9 @@ function setStatusDisplay(busy, customText = "") {
     if (customText) {
         statusText.textContent = customText;
     } else if (busy) {
-        statusText.textContent = "Busy — currently processing a job";
+        statusText.textContent = "Busy. Currently processing a job.";
     } else {
-        statusText.textContent = "Ready — service is ready to receive input";
+        statusText.textContent = "Ready! Waiting for an image.";
     }
 
     updateControls();
@@ -127,7 +127,7 @@ async function handleCaptureClick() {
 
     clearError();
     isSubmitting = true;
-    setStatusDisplay(true, "Busy — analyzing captured frame...");
+    setStatusDisplay(true, "Busy. Analyzing the image...");
 
     try {
         const frameBlob = await captureFrameBlob();
