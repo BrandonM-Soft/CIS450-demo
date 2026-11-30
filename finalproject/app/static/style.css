@@ -172,7 +172,7 @@ body {
 
 /* Large glossy Aero capture button using provided ColorZilla Blue Gloss gradient */
 .capture-button {
-    width: 100%;
+    width: auto;
     max-width: 420px;
     padding: 16px 28px;
     font-family: inherit;
