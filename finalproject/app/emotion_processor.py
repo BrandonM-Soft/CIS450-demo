@@ -30,7 +30,7 @@ EMOTION_LABELS = (
 )
 
 # Minimum confidence required to apply a non-neutral emotion color instead of neutral grey.
-EMOTION_THRESHOLD = 0.40
+EMOTION_THRESHOLD = 0.45
 
 # Cap large image dimensions to keep peak memory comfortably under 512 MB.
 MAX_IMAGE_DIMENSION = 960

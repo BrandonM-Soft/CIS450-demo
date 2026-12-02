@@ -25,6 +25,7 @@ body {
     width: 100%;
     padding: 18px 20px;
     text-align: center;
+    font-size: large;
     /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#1e5799+0,2989d8+50,207cca+51,7db9e8+100;Blue+Gloss+Default */
     background: linear-gradient(to bottom,  #1e5799 0%,#2989d8 50%,#207cca 51%,#7db9e8 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
     border-bottom: 1px solid rgba(11, 49, 92, 0.65);
